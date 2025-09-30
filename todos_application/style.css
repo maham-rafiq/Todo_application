@@ -1,0 +1,119 @@
+ :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --text: #e6eef8;
+      --muted: #a9b4c7;
+      --accent: #ff6b81;
+      --success: #2dd4bf;
+      --danger: #ff6b6b;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; background:linear-gradient(180deg,var(--bg),#071029 60%); color:var(--text); display:flex; align-items:center; justify-content:center; padding:28px;
+    }
+
+    .app{
+      width:100%; max-width:920px; background:linear-gradient(180deg,var(--card), rgba(11,18,32,0.9)); border-radius:var(--radius); padding:22px; box-shadow:0 10px 30px rgba(2,6,23,0.7);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .head{
+      display:flex; gap:16px; align-items:center; justify-content:space-between; margin-bottom:14px;
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:48px; height:48px; border-radius:10px; background:linear-gradient(135deg,var(--accent),#ffb677); display:flex; align-items:center; justify-content:center; font-weight:700; color:white}
+    h1{font-size:20px; margin:0}
+    p.lead{margin:0;color:var(--muted); font-size:13px}
+
+    .controls{display:flex; gap:8px; align-items:center}
+    .controls button, .controls select, .controls input[type="color"]{background:transparent;border:1px solid rgba(255,255,255,0.04); color:var(--text); padding:8px 12px; border-radius:8px; cursor:pointer}
+
+    .inputRow{display:flex; gap:10px; margin-bottom:16px}
+    .inputRow input[type="text"]{flex:1; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); background:var(--glass); color:var(--text); outline:none}
+    .inputRow button{padding:10px 16px; border-radius:10px; background:linear-gradient(90deg,var(--accent),#ff9077); border:none; color:white; font-weight:600}
+
+    ul#todos{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px}
+    li.todo{display:flex; gap:10px; align-items:center; padding:10px; background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent); border-radius:10px}
+
+    .todo input.itemText{flex:1; padding:8px 10px; border-radius:8px; border:1px dashed rgba(255,255,255,0.03); background:transparent; color:var(--text)}
+    .todo input.itemText[disabled]{opacity:0.85; border-style:solid}
+
+    .todo .meta{display:flex; gap:8px; align-items:center}
+    .todo button{background:transparent; border:1px solid rgba(255,255,255,0.03); color:var(--text); padding:6px 8px; border-radius:8px; cursor:pointer}
+    .btn-danger{border-color:rgba(255,100,100,0.15)}
+
+    .empty{padding:30px; text-align:center; color:var(--muted); border-radius:10px; border:1px dashed rgba(255,255,255,0.03)}
+
+    .footer{display:flex; align-items:center; justify-content:space-between; margin-top:16px; color:var(--muted); font-size:13px}
+
+    /* small screens */
+    @media (max-width:560px){
+      .head{flex-direction:column; align-items:flex-start; gap:12px}
+      .controls{width:100%; justify-content:space-between}
+      .inputRow{flex-direction:column}
+      .inputRow button{width:100%}
+      .todo{flex-direction:column; align-items:stretch}
+      .todo .meta{justify-content:flex-end}
+    }
+    /* Phones (width 412px aur neeche) */
+@media (max-width: 412px) {
+  body {
+    padding: 10px;
+  }
+  .app {
+    padding: 12px;
+    width: 100%;
+  }
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .controls {
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .controls select,
+  .controls input[type="color"],
+  .controls button {
+    width: 100%;
+  }
+  .inputRow {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .inputRow input[type="text"],
+  .inputRow button {
+    width: 100%;
+    font-size: 15px;
+  }
+  ul#todos {
+    gap: 6px;
+  }
+  li.todo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .todo .meta {
+    justify-content: flex-end;
+  }
+}
+
+    /* theme variants (JS toggles data-theme attribute) */
+    :root[data-theme='light']{
+      --bg:#f5f7fb; --card:#ffffff; --text:#071223; --muted:#506177; --glass: rgba(2,6,23,0.02);
+    }
+
+    :root[data-theme='warm']{
+      --bg: #fff7f6; --card:#fff4f2; --text:#2a1f1f; --muted:#7a5c5c; --accent:#ff6b81; --glass: rgba(255,230,229,0.4);
+    }
+
+    /* subtle transitions */
+    .app, input, button, li.todo{transition:all .18s ease}

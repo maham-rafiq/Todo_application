@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Professional Todo — Mahalish</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" role="application" aria-label="Todo App">
+    <div class="head">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>Professional Todo</h1>
+          <p class="lead">Clean, accessible todo with edit-as-input, themes & persistence</p>
+        </div>
+      </div>
+
+      <div class="controls" aria-hidden="false">
+        <select id="themeSelect" title="Choose theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="warm">Warm</option>
+        </select>
+        <input id="accentColor" type="color" title="Accent color" aria-label="Accent color picker">
+        <button id="clearCompleted" title="Clear all">Clear All</button>
+      </div>
+    </div>
+
+    <div class="inputRow">
+      <input id="todoInput" type="text" placeholder="Type new todo and press Add or Enter" aria-label="New todo">
+      <button id="addBtn">Add</button>
+    </div>
+
+    <ul id="todos" aria-live="polite"></ul>
+
+    <div class="footer">
+      <div id="count">0 items</div>
+      <div>Built for you — <small style="color:var(--muted)">Edit in place, press Enter to save</small></div>
+    </div>
+  </div>
+  <script src="index.js"></script>
+</body>
+</html>
